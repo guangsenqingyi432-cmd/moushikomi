@@ -51,6 +51,12 @@
   .done { display:none; text-align:center; }
   .done .check { font-size:3rem; color:var(--green); line-height:1; }
   .closed { text-align:center; }
+  .confirm dl { margin:16px 0 8px; }
+  .confirm dt { font-weight:700; font-size:.9rem; color:#555; margin-top:14px; }
+  .confirm dd { margin:2px 0 0; font-size:1.1rem; font-weight:700; padding:8px 12px; background:var(--green-l); border-radius:8px; white-space:pre-wrap; word-break:break-all; }
+  .confirm dd.empty { background:#f3f3f3; color:#888; font-weight:500; }
+  button.secondary { background:#fff; color:var(--green-d); border:2px solid var(--green); font-size:1.15rem; margin-top:14px; }
+  button.secondary:hover { background:var(--green-l); }
   [hidden] { display:none !important; }
   .contact { text-align:center; margin-top:28px; font-size:.95rem; }
   .contact strong { font-size:1.2rem; color:var(--green-d); }
@@ -77,7 +83,7 @@
 
   <section class="card" id="formCard">
     <h2>お申込みフォーム</h2>
-    <p class="hint">下の欄にご記入のうえ、いちばん下の「申し込む」ボタンを押してください。</p>
+    <p class="hint">下の欄にご記入のうえ、いちばん下の「入力内容を確認する」ボタンを押してください。</p>
     <form id="form" novalidate>
       <div class="field">
         <label for="name">お名前<span class="req">必須</span></label>
@@ -126,8 +132,17 @@
       </div>
       <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="error" id="error" role="alert"></div>
-      <button type="submit" id="submitBtn">申し込む</button>
+      <button type="submit" id="nextBtn">入力内容を確認する</button>
     </form>
+  </section>
+
+  <section class="card confirm" id="confirmCard" hidden>
+    <h2>入力内容のご確認</h2>
+    <p class="hint">内容をご確認のうえ、「この内容で申し込む」を押してください。<br>直したいときは「戻って直す」を押してください。</p>
+    <dl id="confirmList"></dl>
+    <div class="error" id="error2" role="alert"></div>
+    <button type="button" id="submitBtn">この内容で申し込む</button>
+    <button type="button" class="secondary" id="backBtn">戻って直す</button>
   </section>
 
   <section class="card done" id="done">
@@ -171,49 +186,84 @@ var cfg = {};
   var form = document.getElementById('form');
   if (!form) return;
   var btn = document.getElementById('submitBtn');
+  var backBtn = document.getElementById('backBtn');
+  var formCard = document.getElementById('formCard');
+  var confirmCard = document.getElementById('confirmCard');
   var err = document.getElementById('error');
+  var err2 = document.getElementById('error2');
+  var pending = null;
 
-  function showError(msg) {
-    err.textContent = msg;
-    err.style.display = 'block';
-    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  function showError(box, msg) {
+    box.textContent = msg;
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
+  var LABELS = [
+    ['name', 'お名前'], ['kana', 'ふりがな'], ['phone', '電話番号'], ['mansion', 'マンション名・号棟'],
+    ['email', 'メールアドレス'], ['device', 'お使いの機器'], ['experience', 'ChatGPTを使ったことはありますか？'], ['note', 'ご質問・ご要望']
+  ];
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     err.style.display = 'none';
     var f = form.elements;
     var data = {
-      name: f.name.value, kana: f.kana.value, phone: f.phone.value, mansion: f.mansion.value,
-      email: f.email.value, device: f.device.value, experience: f.experience.value, note: f.note.value,
+      name: f.name.value.trim(), kana: f.kana.value.trim(), phone: f.phone.value.trim(), mansion: f.mansion.value.trim(),
+      email: f.email.value.trim(), device: f.device.value, experience: f.experience.value, note: f.note.value.trim(),
       website: f.website.value
     };
     var missing = [];
-    if (!data.name.trim()) missing.push('お名前');
-    if (!data.phone.trim()) missing.push('電話番号');
-    if (!data.mansion.trim()) missing.push('マンション名・号棟');
-    if (!data.email.trim()) missing.push('メールアドレス');
-    if (missing.length) { showError(missing.join('・') + ' をご記入ください。'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) { showError('メールアドレスをご確認ください。'); return; }
+    if (!data.name) missing.push('お名前');
+    if (!data.phone) missing.push('電話番号');
+    if (!data.mansion) missing.push('マンション名・号棟');
+    if (!data.email) missing.push('メールアドレス');
+    if (missing.length) { showError(err, missing.join('・') + ' をご記入ください。'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { showError(err, 'メールアドレスをご確認ください。'); return; }
 
-    btn.disabled = true;
+    var list = document.getElementById('confirmList');
+    list.textContent = '';
+    LABELS.forEach(function (p) {
+      var dt = document.createElement('dt'); dt.textContent = p[1];
+      var dd = document.createElement('dd');
+      if (data[p[0]]) { dd.textContent = data[p[0]]; } else { dd.textContent = '（記入なし）'; dd.className = 'empty'; }
+      list.appendChild(dt); list.appendChild(dd);
+    });
+    pending = data;
+    err2.style.display = 'none';
+    btn.disabled = false; btn.textContent = 'この内容で申し込む';
+    formCard.hidden = true;
+    confirmCard.hidden = false;
+    confirmCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  backBtn.addEventListener('click', function () {
+    confirmCard.hidden = true;
+    formCard.hidden = false;
+    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  btn.addEventListener('click', function () {
+    if (!pending) return;
+    err2.style.display = 'none';
+    btn.disabled = true; backBtn.disabled = true;
     btn.textContent = '送信しています…';
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(pending) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok) {
-          document.getElementById('formCard').style.display = 'none';
+          confirmCard.hidden = true;
           document.getElementById('done').style.display = 'block';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-          btn.disabled = false; btn.textContent = '申し込む';
-          showError((res && res.message) || '送信できませんでした。もう一度お試しください。');
+          btn.disabled = false; backBtn.disabled = false; btn.textContent = 'この内容で申し込む';
+          showError(err2, (res && res.message) || '送信できませんでした。もう一度お試しください。');
           if (res && res.closed) { btn.disabled = true; }
         }
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = '申し込む';
-        showError('送信できませんでした。電波の良いところで、もう一度お試しください。うまくいかない場合はお電話でお申込みください（' + (cfg.contactPhone || '070-6697-0320') + '）。');
+        btn.disabled = false; backBtn.disabled = false; btn.textContent = 'この内容で申し込む';
+        showError(err2, '送信できませんでした。電波の良いところで、もう一度お試しください。うまくいかない場合はお電話でお申込みください（' + (cfg.contactPhone || '070-6697-0320') + '）。');
       });
   });
 })();
