@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シニアのためのChatGPT入門講座 お申込み｜南大沢AI楽しい会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#2e5b3c; --green-d:#234731; --green-l:#e8f1ea; --cream:#fbf7ee; --ink:#2b2b2b; --red:#b3261e; }
+  * { box-sizing:border-box; }
+  html { font-size:20px; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Meiryo',sans-serif; font-weight:500; line-height:1.7; }
+  .wrap { max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+  header { text-align:center; padding:8px 0 4px; }
+  header img { width:min(320px,80%); height:auto; }
+  .badge { display:inline-block; background:var(--green); color:#fff; border-radius:999px; padding:2px 16px; font-size:.85rem; margin-top:10px; }
+  h1 { text-wrap:balance; word-break:auto-phrase; font-size:1.45rem; font-weight:900; color:var(--green-d); margin:8px 0 4px; line-height:1.35; }
+  .lead { margin:0; font-size:1rem; }
+  .info { background:var(--green); color:#fff; border-radius:16px; padding:16px 20px; margin:20px 0; }
+  .info dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; }
+  .info dt { font-weight:700; opacity:.85; }
+  .info dd { margin:0; font-weight:700; }
+  .info small { font-weight:500; font-size:.85rem; opacity:.9; }
+  .seats small { font-size:.85rem; font-weight:700; }
+  .seats { margin-top:12px; background:#fff; color:var(--green-d); border-radius:10px; padding:8px 12px; text-align:center; font-weight:900; font-size:1.1rem; }
+  .card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { font-size:1.25rem; color:var(--green-d); margin:0 0 4px; }
+  .field { margin:22px 0; }
+  .field > label, .field > .label { display:block; font-weight:700; font-size:1.05rem; margin-bottom:6px; }
+  .req, .opt { display:inline-block; font-size:.75rem; border-radius:6px; padding:0 8px; margin-left:8px; vertical-align:middle; }
+  .req { background:var(--red); color:#fff; }
+  .opt { background:#ddd; color:#444; }
+  .hint { font-size:.85rem; color:#555; margin:2px 0 6px; }
+  input[type=text], input[type=tel], input[type=email], textarea {
+    width:100%; font:inherit; font-size:1.1rem; padding:14px; border:2px solid #9aa79e; border-radius:10px; background:#fff; }
+  input:focus, textarea:focus { outline:3px solid #f2b33d; border-color:var(--green); }
+  textarea { min-height:120px; resize:vertical; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .choices.one { grid-template-columns:1fr; }
+  .choice { display:flex; align-items:center; gap:12px; border:2px solid #9aa79e; border-radius:10px; padding:12px 14px; cursor:pointer; background:#fff; min-height:58px; }
+  .choice input { width:28px; height:28px; accent-color:var(--green); flex:none; margin:0; }
+  .choice:has(input:checked) { border-color:var(--green); background:var(--green-l); font-weight:700; }
+  .agree .choice { margin-bottom:10px; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  button { width:100%; font:inherit; font-size:1.3rem; font-weight:900; color:#fff; background:var(--green); border:none; border-radius:14px; padding:18px; cursor:pointer; margin-top:8px; }
+  button:hover { background:var(--green-d); }
+  button:disabled { background:#8a9a8f; cursor:wait; }
+  .error { display:none; background:#fdecea; color:var(--red); border:2px solid var(--red); border-radius:10px; padding:12px 14px; font-weight:700; margin-top:16px; }
+  .done { display:none; text-align:center; }
+  .done .check { font-size:3rem; color:var(--green); line-height:1; }
+  .closed { text-align:center; }
+  [hidden] { display:none !important; }
+  .contact { text-align:center; margin-top:28px; font-size:.95rem; }
+  .contact strong { font-size:1.2rem; color:var(--green-d); }
+  @media (max-width:420px) { html { font-size:18px; } .choices { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/png;base64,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" alt="南大沢AI楽しい会">
+    <div><span class="badge"><span data-c="badge">無料モニター教室</span></span></div>
+    <h1><span data-c="title">シニアのためのChatGPT入門講座</span><br>お申込みページ</h1>
+    <p class="lead">スマホひとつで大丈夫。声で話しかけて使えます。</p>
+  </header>
+
+  <section class="info">
+    <dl>
+      <dt>初回</dt><dd><span data-c="date">読み込み中…</span></dd>
+      <dt>会場</dt><dd><span data-c="place"></span><span id="addrWrap" hidden><br><small data-c="address"></small></span></dd>
+      <dt>回数</dt><dd><span data-c="course">全4回・各90分</span></dd>
+      <dt>参加費</dt><dd><span data-c="fee">無料</span></dd>
+    </dl>
+    <div class="seats">定員<span data-c="capacity">5</span>名<br><small>お申込みが多い場合は抽選</small><span id="deadlineWrap" hidden><br><small>申込み締切　<span data-c="deadline"></span></small></span></div>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2>お申込みフォーム</h2>
+    <p class="hint">下の欄にご記入のうえ、いちばん下の「申し込む」ボタンを押してください。</p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="例）南大沢 花子" required>
+      </div>
+      <div class="field">
+        <label for="kana">ふりがな<span class="opt">任意</span></label>
+        <input type="text" id="kana" name="kana" placeholder="例）みなみおおさわ はなこ">
+      </div>
+      <div class="field">
+        <label for="phone">電話番号<span class="req">必須</span></label>
+        <p class="hint">こちらからご連絡するときに使います。</p>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" required>
+      </div>
+      <div class="field">
+        <label for="mansion">マンション名・号棟<span class="req">必須</span></label>
+        <input type="text" id="mansion" name="mansion" placeholder="例）南大沢パークヒルズ 3号棟" required>
+      </div>
+      <div class="field">
+        <label for="email">メールアドレス<span class="opt">任意</span></label>
+        <p class="hint">ご記入いただくと、受付確認のメールが届きます。</p>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="例）hanako@example.com">
+      </div>
+      <div class="field">
+        <span class="label">お使いの機器<span class="opt">任意</span></span>
+        <p class="hint">当日お持ちになる機器を選んでください。</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="device" value="iPhone">iPhone</label>
+          <label class="choice"><input type="radio" name="device" value="Androidスマホ">Androidスマホ</label>
+          <label class="choice"><input type="radio" name="device" value="iPad">iPad</label>
+          <label class="choice"><input type="radio" name="device" value="Androidタブレット">Androidタブレット</label>
+          <label class="choice"><input type="radio" name="device" value="ノートパソコン">ノートパソコン</label>
+          <label class="choice"><input type="radio" name="device" value="わからない">わからない</label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">ChatGPTを使ったことはありますか？<span class="opt">任意</span></span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="experience" value="ない">ない</label>
+          <label class="choice"><input type="radio" name="experience" value="少しある">少しある</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="note">ご質問・ご要望<span class="opt">任意</span></label>
+        <textarea id="note" name="note" placeholder="聞いてみたいこと、不安なことなど、なんでもどうぞ"></textarea>
+      </div>
+      <div class="field agree">
+        <span class="label">確認<span class="req">必須</span></span>
+        <div class="choices one">
+          <label class="choice"><input type="checkbox" name="agreeAll" value="yes">全4回参加できます</label>
+          <label class="choice"><input type="checkbox" name="agreeFeedback" value="yes">受講後に感想をお伝えします（モニター教室のため）</label>
+        </div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="error" id="error" role="alert"></div>
+      <button type="submit" id="submitBtn">申し込む</button>
+    </form>
+  </section>
+
+  <section class="card done" id="done">
+    <div class="check">✔</div>
+    <h2>お申込みありがとうございます</h2>
+    <p>定員を超えた場合は抽選となります。<br>参加の可否は、<span data-c="contactName">広森</span>からお電話またはメールでご連絡します。</p>
+  </section>
+  <section class="card closed" id="closedCard" hidden>
+    <h2>受付は終了しました</h2>
+    <p>たくさんのお申込みありがとうございました。<br>次回の開催が決まりましたらお知らせします。</p>
+  </section>
+
+  <p class="contact">お問い合わせ（<span data-c="contactName">広森</span>）<br><strong><a id="telLink" href="tel:070-6697-0320" style="color:inherit"><span data-c="contactPhone">070-6697-0320</span></a></strong><br>主催　<span data-c="organizer">南大沢AI楽しい会</span></p>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzrR0XRn_x7FMHsjzO679UARvYVWGYSd35ILBgofV9Hu6S7_e2BTWKOIe7fqjVuPo-0/exec';
+var cfg = {};
+(function () {
+  fetch(API + '?api=config')
+    .then(function (r) { return r.json(); })
+    .then(function (c) {
+      cfg = c;
+      document.querySelectorAll('[data-c]').forEach(function (el) {
+        var v = c[el.getAttribute('data-c')];
+        if (v !== undefined && v !== null) el.textContent = v;
+      });
+      document.getElementById('addrWrap').hidden = !c.address;
+      document.getElementById('deadlineWrap').hidden = !c.deadline;
+      if (c.contactPhone) document.getElementById('telLink').href = 'tel:' + c.contactPhone;
+      if (c.accepting === false) {
+        document.getElementById('formCard').hidden = true;
+        document.getElementById('closedCard').hidden = false;
+      }
+    })
+    .catch(function () {
+      document.querySelector('[data-c="date"]').textContent = '（表示できませんでした。お問い合わせください）';
+    });
+})();
+(function () {
+  var form = document.getElementById('form');
+  if (!form) return;
+  var btn = document.getElementById('submitBtn');
+  var err = document.getElementById('error');
+
+  function showError(msg) {
+    err.textContent = msg;
+    err.style.display = 'block';
+    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.style.display = 'none';
+    var f = form.elements;
+    var data = {
+      name: f.name.value, kana: f.kana.value, phone: f.phone.value, mansion: f.mansion.value,
+      email: f.email.value, device: f.device.value, experience: f.experience.value, note: f.note.value,
+      agreeAll: f.agreeAll.checked ? 'yes' : '', agreeFeedback: f.agreeFeedback.checked ? 'yes' : '',
+      website: f.website.value
+    };
+    var missing = [];
+    if (!data.name.trim()) missing.push('お名前');
+    if (!data.phone.trim()) missing.push('電話番号');
+    if (!data.mansion.trim()) missing.push('マンション名・号棟');
+    if (missing.length) { showError(missing.join('・') + ' をご記入ください。'); return; }
+    if (!data.agreeAll || !data.agreeFeedback) { showError('「確認」の2つの項目にチェックを入れてください。'); return; }
+
+    btn.disabled = true;
+    btn.textContent = '送信しています…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) {
+          document.getElementById('formCard').style.display = 'none';
+          document.getElementById('done').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          btn.disabled = false; btn.textContent = '申し込む';
+          showError((res && res.message) || '送信できませんでした。もう一度お試しください。');
+          if (res && res.closed) { btn.disabled = true; }
+        }
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = '申し込む';
+        showError('送信できませんでした。電波の良いところで、もう一度お試しください。うまくいかない場合はお電話でお申込みください（' + (cfg.contactPhone || '070-6697-0320') + '）。');
+      });
+  });
+})();
+</script>
+</body>
+</html>
