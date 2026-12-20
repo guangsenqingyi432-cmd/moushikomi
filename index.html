@@ -155,7 +155,7 @@
     <p>たくさんのお申込みありがとうございました。<br>次回の開催が決まりましたらお知らせします。</p>
   </section>
 
-  <p class="contact">お問い合わせ（<span data-c="contactName">広森</span>）<br><strong><a id="telLink" href="tel:070-6697-0320" style="color:inherit"><span data-c="contactPhone">070-6697-0320</span></a></strong><br>主催：<span data-c="host">悠遊クラブ</span><br>講座実施：<span data-c="organizer">南大沢AI楽しい会</span></p>
+  <p class="contact">主催：<span data-c="host">悠遊クラブ</span><br>講座実施：<span data-c="organizer">南大沢AI楽しい会</span></p>
 </div>
 
 <script>
@@ -172,7 +172,6 @@ var cfg = {};
       });
       document.getElementById('addrWrap').hidden = !c.address;
       document.getElementById('deadlineWrap').hidden = !c.deadline;
-      if (c.contactPhone) document.getElementById('telLink').href = 'tel:' + c.contactPhone;
       if (c.accepting === false) {
         document.getElementById('formCard').hidden = true;
         document.getElementById('closedCard').hidden = false;
